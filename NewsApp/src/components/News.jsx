@@ -225,15 +225,6 @@ export default class News extends Component {
     FirstLetterCapitalize(string) {
         return string.charAt(0).toUpperCase() + string.slice(1);
     }
-    // async NewsUpdate() {
-    //     let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page}&pageSize=${this.props.pageSize}`;
-    //     this.setState({ loading: true })
-    //     let data = await fetch(url);
-    //     let response = await data.json()
-    //     // console.log(response.articles)
-    //     // console.log(response.totalResults)
-    //     this.setState({ article: response.articles, totalResults: response.totalResults, loading: false })
-    // }
     fetchMoreData = async () => {
         this.setState({ page: this.state.page + 1 });
         let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=${this.props.ApiKey}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
@@ -257,38 +248,6 @@ export default class News extends Component {
         this.setState({ article: response.articles, totalResults: response.totalResults, loading: false })
       this.props.SetProgress(100)
     }
-    // HandlePreBtn = async () => {
-    //     console.log("previous")
-    //     // let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`
-    //     // this.setState({ loading: true })
-    //     // let data = await fetch(url);
-    //     // let response = await data.json();
-    //     // this.setState({
-    //     //     page: this.state.page - 1,
-    //     //     article: response.articles,
-    //     //     loading: false
-    //     // })
-    //     this.setState({ page: this.state.page - 1 })
-    //     this.NewsUpdate()
-    // }
-    // HandleNextBtn = async () => {
-    //     // if (!this.state.page + 1 > Math.ceil(this.state.totalResults / this.props.pageSize)) {
-    //     //  else {
-    //     //     let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`
-    //     //     this.setState({ loading: true })
-    //     //     let data = await fetch(url);
-    //     //     let response = await data.json();
-    //     //     this.setState({
-    //     //         page: this.state.page + 1,
-    //     //         article: response.articles,
-    //     //         loading: false
-    //     //     })
-    //     // }
-    //     this.setState({ page: this.state.page + 1 })
-    //     this.NewsUpdate()
-    //     // }
-    // }
-
     render() {
 
         return (
