@@ -225,9 +225,18 @@ export default class News extends Component {
     FirstLetterCapitalize(string) {
         return string.charAt(0).toUpperCase() + string.slice(1);
     }
+    // async NewsUpdate() {
+    //     let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    //     this.setState({ loading: true })
+    //     let data = await fetch(url);
+    //     let response = await data.json()
+    //     // console.log(response.articles)
+    //     // console.log(response.totalResults)
+    //     this.setState({ article: response.articles, totalResults: response.totalResults, loading: false })
+    // }
     fetchMoreData = async () => {
         this.setState({ page: this.state.page + 1 });
-        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=${this.props.ApiKey}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+        let url = `https://gnews.io/api/v4/top-headlines?category=${this.props.category}&lang=en&apikey=${this.props.ApiKey}`;
         let data = await fetch(url);
         let response = await data.json()
         this.setState({
@@ -238,16 +247,48 @@ export default class News extends Component {
 
     async componentDidMount() {
         this.props.SetProgress(0)
-        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=${this.props.ApiKey}&pageSize=${this.props.pageSize}`;
+        let url = `https://gnews.io/api/v4/top-headlines?category=${this.props.category}&lang=en&apikey=${this.props.ApiKey}`;
         this.setState({ loading: true })
          this.props.SetProgress(10)
         let data = await fetch(url);
             this.props.SetProgress(20)
         let response = await data.json()
             this.props.SetProgress(40)
-        this.setState({ article: response.articles, totalResults: response.totalResults, loading: false })
+        this.setState({ article: response.articles, totalResults: response.totalArticles, loading: false })
       this.props.SetProgress(100)
     }
+    // HandlePreBtn = async () => {
+    //     console.log("previous")
+    //     // let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`
+    //     // this.setState({ loading: true })
+    //     // let data = await fetch(url);
+    //     // let response = await data.json();
+    //     // this.setState({
+    //     //     page: this.state.page - 1,
+    //     //     article: response.articles,
+    //     //     loading: false
+    //     // })
+    //     this.setState({ page: this.state.page - 1 })
+    //     this.NewsUpdate()
+    // }
+    // HandleNextBtn = async () => {
+    //     // if (!this.state.page + 1 > Math.ceil(this.state.totalResults / this.props.pageSize)) {
+    //     //  else {
+    //     //     let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`
+    //     //     this.setState({ loading: true })
+    //     //     let data = await fetch(url);
+    //     //     let response = await data.json();
+    //     //     this.setState({
+    //     //         page: this.state.page + 1,
+    //     //         article: response.articles,
+    //     //         loading: false
+    //     //     })
+    //     // }
+    //     this.setState({ page: this.state.page + 1 })
+    //     this.NewsUpdate()
+    //     // }
+    // }
+
     render() {
 
         return (
@@ -258,7 +299,7 @@ export default class News extends Component {
                     <div className='row mx-3'>
                         {this.state.article.map((element) => {
                             return <div className="col-md-4 my-3" key={element.url}>
-                                <NewsItems title={element.title ? element.title.slice(0, 45) : ""} description={element.description ? element.description.slice(0, 100) : ""} imageUrl={element.urlToImage} newsUrl={element.url} author={element.author} date={element.publishedAt} source={element.source.name} />
+                                <NewsItems title={element.title ? element.title.slice(0, 45) : ""} description={element.description ? element.description.slice(0, 100) : ""} author={element.author} imageUrl={element.image} newsUrl={element.source.url} date={element.publishedAt} source={element.source.name} />
                             </div>
                         })}
                     </div>
