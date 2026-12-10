@@ -253,7 +253,7 @@ export default class News extends Component {
         let data = await fetch(url);
             this.props.SetProgress(20)
         let response = await data.json()
-            this.props.SetProgress(40)
+            this.props.SetProgress(30)
         this.setState({ article: response.articles, totalResults: response.totalArticles, loading: false })
       this.props.SetProgress(100)
     }
@@ -299,7 +299,7 @@ export default class News extends Component {
                     <div className='row mx-3'>
                         {this.state.article.map((element) => {
                             return <div className="col-md-4 my-3" key={element.url}>
-                                <NewsItems title={element.title ? element.title.slice(0, 45) : ""} description={element.description ? element.description.slice(0, 100) : ""} author={element.author} imageUrl={element.image} newsUrl={element.source.url} date={element.publishedAt} source={element.source.name} />
+                                <NewsItems title={element.title ? element.title.slice(0, 45) : ""} description={element.description ? element.description.slice(0, 100) : ""} author={element.author} imageUrl={element.image} newsUrl={element.url} date={element.publishedAt} source={element.source.name} />
                             </div>
                         })}
                     </div>
