@@ -3,8 +3,6 @@ import NewsItems from './NewsItems';
 import Spinner from './Spinner';
 import PropTypes from 'prop-types'
 import InfiniteScroll from "react-infinite-scroll-component";
-
-
 const News = (props) => {
     const [article, setarticle] = useState([])
     const [loading, setloading] = useState(true)
@@ -36,15 +34,16 @@ const News = (props) => {
     // }
     const fetchMoreData = async () => {
         setpage(page + 1)
-        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}`;
+        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}&page=${page}&pageSize=${props.pageSize}`;
         let data = await fetch(url);
         let response = await data.json()
         setarticle(article.concat(response.articles))
         settotalResults(response.totalResults)
+              
     }
     const NewsUpdate = async () => {
         props.SetProgress(0)
-        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}`;
+        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}&page=${page}&pageSize=${props.pageSize}`;
         setloading(true)
         props.SetProgress(10)
         let data = await fetch(url);
@@ -96,6 +95,7 @@ const News = (props) => {
             {loading && <Spinner />}
             <InfiniteScroll dataLength={article.length} next={fetchMoreData} hasMore={article.length !== totalResults} loader={<Spinner />}>
                 <div className='row mx-3'>
+
                     {article.map((element) => {
                         return <div className="col-md-4 my-3" key={element.url}>
                             <NewsItems title={element.title ? element.title.slice(0, 45) : ""} description={element.description ? element.description.slice(0, 100) : ""} author={element.author} imageUrl={element.urlToImage} newsUrl={element.url} date={element.publishedAt} source={element.source.name} />
