@@ -20,9 +20,9 @@ const News = (props) => {
     //     document.title = `${this.FirstLetterCapitalize(props.category)} - NewsApp`;
 
     // }
-    // FirstLetterCapitalize(string) {
-    //     return string.charAt(0).toUpperCase() + string.slice(1);
-    // }
+    const FirstLetterCapitalize = (string) => {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+    }
     // async NewsUpdate() {
     //     let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=97882e7267ae42c1b6fee87d939ce9cf&page=${this.state.page}&pageSize=${props.pageSize}`;
     //     this.setState({ loading: true })
@@ -33,13 +33,15 @@ const News = (props) => {
     //     this.setState({ article: response.articles, totalResults: response.totalResults, loading: false })
     // }
     const fetchMoreData = async () => {
-        setpage(page + 1)
-        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}&page=${page}&pageSize=${props.pageSize}`;
+        const nextPage=page+1
+        setpage(nextPage);
+        console.log(nextPage)
+        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}&page=${nextPage}&pageSize=${props.pageSize}`;
         let data = await fetch(url);
         let response = await data.json()
         setarticle(article.concat(response.articles))
         settotalResults(response.totalResults)
-              
+
     }
     const NewsUpdate = async () => {
         props.SetProgress(0)
@@ -91,11 +93,10 @@ const News = (props) => {
     // }
     return (
         <div className="container my-3">
-            <h1 className="text-center" style={{ margin: "30px 0px" }}>NewsApp - TopHeadlines</h1>
+            <h1 className="text-center" style={{ margin: "30px 0px",marginTop:"100px" }}>NewsApp - Top  {FirstLetterCapitalize(props.category)}  Headlines</h1>
             {loading && <Spinner />}
             <InfiniteScroll dataLength={article.length} next={fetchMoreData} hasMore={article.length !== totalResults} loader={<Spinner />}>
                 <div className='row mx-3'>
-
                     {article.map((element) => {
                         return <div className="col-md-4 my-3" key={element.url}>
                             <NewsItems title={element.title ? element.title.slice(0, 45) : ""} description={element.description ? element.description.slice(0, 100) : ""} author={element.author} imageUrl={element.urlToImage} newsUrl={element.url} date={element.publishedAt} source={element.source.name} />
