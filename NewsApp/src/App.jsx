@@ -9,41 +9,74 @@ import LoadingBar from "react-top-loading-bar";
 // import viteLogo from './assets/vite.svg'
 // import './App.css'
 
-export default class App extends Component {
-pageSize=5;
-ApiKey = import.meta.env.VITE_NEWS_API;
-
-state={
-      progress:0,
-    }
-    
- SetProgress=(progress)=>{
-  this.setState({progress:progress})
- }
-  render() {
+const App=()=> {
+const pageSize=5;
+const ApiKey = import.meta.env.VITE_NEWS_API;
+const [progress, SetProgress] = useState(0)
+ 
 
   
     return (
         <>
         <LoadingBar
         color="#f11946"
-        progress={this.state.progress}
+        progress={progress}
         // onLoaderFinished={() => setProgress(0)}
       />
       <Navbar />
-      {/* <News SetProgress=({this.state.progress})) pageSize={5} country="in" category="sports"/> */}
+      {/* <News SetProgress=({state.progress})) pageSize={5} country="in" category="sports"/> */}
 
       <Routes>
-        <Route path="/"   element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} key="general"   pageSize={this.pageSize}category="General"/>}/>
-        <Route path="/sports" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} pageSize={this.pageSize} category="sports" />} />
-        <Route path="/business" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} key="business"  pageSize={this.pageSize} category="business" />} />
-        <Route path="/entertainment" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} key="entertainment"  pageSize={this.pageSize} category="entertainment" />} />
-        <Route path="/general" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} key="general"  pageSize={this.pageSize} category="general" />} />
-        <Route path="/health" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} key="health"  pageSize={this.pageSize} category="health" />} />
-        <Route path="/science" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey} key="science"  pageSize={this.pageSize} category="science" />} />
-        <Route path="/technology" element={<News SetProgress={this.SetProgress} ApiKey={this.ApiKey}  key="technology"  pageSize={this.pageSize} category="technology" />} />
+        <Route path="/"   element={<News SetProgress={SetProgress} ApiKey={ApiKey} key="general"   pageSize={pageSize}category="General"/>}/>
+        <Route path="/sports" element={<News SetProgress={SetProgress} ApiKey={ApiKey} pageSize={pageSize} category="sports" />} />
+        <Route path="/business" element={<News SetProgress={SetProgress} ApiKey={ApiKey} key="business"  pageSize={pageSize} category="business" />} />
+        <Route path="/entertainment" element={<News SetProgress={SetProgress} ApiKey={ApiKey} key="entertainment"  pageSize={pageSize} category="entertainment" />} />
+        <Route path="/general" element={<News SetProgress={SetProgress} ApiKey={ApiKey} key="general"  pageSize={pageSize} category="general" />} />
+        <Route path="/health" element={<News SetProgress={SetProgress} ApiKey={ApiKey} key="health"  pageSize={pageSize} category="health" />} />
+        <Route path="/science" element={<News SetProgress={SetProgress} ApiKey={ApiKey} key="science"  pageSize={pageSize} category="science" />} />
+        <Route path="/technology" element={<News SetProgress={SetProgress} ApiKey={ApiKey}  key="technology"  pageSize={pageSize} category="technology" />} />
       </Routes>
     </>
+        )
+  }
+
+export default App
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     // <>
     // business
     // entertainment
@@ -160,9 +193,7 @@ state={
     //   <section id="spacer"></section>
     // </>
      
-    )
-  }
-}
+
 
 // import { useState } from 'react'
 // import Navbar from './components/Navbar'
@@ -185,17 +216,17 @@ state={
 //         // onLoaderFinished={() => setProgress(0)}
 //       />
 //       <Navbar />
-//       {/* <News SetProgress=({this.state.progress})) pageSize={5} country="in" category="sports"/> */}
+//       {/* <News SetProgress=({state.progress})) pageSize={5} country="in" category="sports"/> */}
 
 //       <Routes>
-//         <Route path="/"   element={ <News SetProgress=({this.state.progress})) key="general"       pageSize={this.pageSize}category="General"/>}/>
-//         <Route path="/sports" element=<News<News SetProgress={this.SetProgress}}} key="sports"  pageSize={this.pageSize} category="sports" />} />
-//         <Route path="/business" element=<News<News SetProgress={this.SetProgress}}} key="business"  pageSize={this.pageSize} category="business" />} />
-//         <Route path="/entertainment" element=<News<News SetProgress={this.SetProgress}}} key="entertainment"  pageSize={this.pageSize} category="entertainment" />} />
-//         <Route path="/general" element=<News<News SetProgress={this.SetProgress}}} key="general"  pageSize={this.pageSize} category="general" />} />
-//         <Route path="/health" element=<News<News SetProgress={this.SetProgress}}} key="health"  pageSize={this.pageSize} category="health" />} />
-//         <Route path="/science" element=<News<News SetProgress={this.SetProgress}}} key="science"  pageSize={this.pageSize} category="science" />} />
-//         <Route path="/technology" element=<News<News SetProgress={this.SetProgress}}} key="technology"  pageSize={this.pageSize} category="technology" />} />
+//         <Route path="/"   element={ <News SetProgress=({state.progress})) key="general"       pageSize={pageSize}category="General"/>}/>
+//         <Route path="/sports" element=<News<News SetProgress={SetProgress}}} key="sports"  pageSize={pageSize} category="sports" />} />
+//         <Route path="/business" element=<News<News SetProgress={SetProgress}}} key="business"  pageSize={pageSize} category="business" />} />
+//         <Route path="/entertainment" element=<News<News SetProgress={SetProgress}}} key="entertainment"  pageSize={pageSize} category="entertainment" />} />
+//         <Route path="/general" element=<News<News SetProgress={SetProgress}}} key="general"  pageSize={pageSize} category="general" />} />
+//         <Route path="/health" element=<News<News SetProgress={SetProgress}}} key="health"  pageSize={pageSize} category="health" />} />
+//         <Route path="/science" element=<News<News SetProgress={SetProgress}}} key="science"  pageSize={pageSize} category="science" />} />
+//         <Route path="/technology" element=<News<News SetProgress={SetProgress}}} key="technology"  pageSize={pageSize} category="technology" />} />
 //       </Routes>
 //     </>
 //     // <>

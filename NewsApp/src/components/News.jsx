@@ -33,12 +33,11 @@ const News = (props) => {
     //     this.setState({ article: response.articles, totalResults: response.totalResults, loading: false })
     // }
     const fetchMoreData = async () => {
-        const nextPage=page+1
-        setpage(nextPage);
-        console.log(nextPage)
-        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}&page=${nextPage}&pageSize=${props.pageSize}`;
+        let url = `https://newsapi.org/v2/top-headlines?country=us&category=${props.category}&apiKey=${props.ApiKey}&page=${page+1}&pageSize=${props.pageSize}`
+        setpage(page+1)
         let data = await fetch(url);
         let response = await data.json()
+    
         setarticle(article.concat(response.articles))
         settotalResults(response.totalResults)
 
