@@ -57,6 +57,7 @@ const News = (props) => {
         props.SetProgress(100)
     }
     useEffect(() => {
+        document.title = `${FirstLetterCapitalize(props.category)} - NewsApp`;
         NewsUpdate();
     }, [])
     // HandlePreBtn = async () => {
