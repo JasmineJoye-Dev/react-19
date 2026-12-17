@@ -1,2 +1,2 @@
-const ConnectToMongo=require('./db')
-ConnectToMongo()
+const ConnectToMongo=require('./db');
+ConnectToMongo();
