@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const mongooUrl = "mongodb://localhost:27017";
+const mongooUrl = "mongodb://localhost:27017/iNotebook";
 
 const ConnectToMongo=async ()=>{
     try{
