@@ -14,6 +14,7 @@ router.post('/createuser', [
   }
  
   let user = await User.findOne({ email: req.body.email })
+  console.log(user)
   // console.log(user)
   if (user) {
     return res.status(400).json({ error: "sorry a user with this email already exists" })
@@ -24,6 +25,7 @@ router.post('/createuser', [
     email: req.body.email,
     password: req.body.password,
   })
+  res.json({"hey":"nice"})
 
 })
 
