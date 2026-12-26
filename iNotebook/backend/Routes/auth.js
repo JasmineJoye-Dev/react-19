@@ -25,7 +25,7 @@ router.post('/createuser', [
     email: req.body.email,
     password: req.body.password,
   })
-  res.json({"hey":"nice"})
+  res.json({user})
 
 })
 
